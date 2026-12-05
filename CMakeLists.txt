@@ -128,7 +128,7 @@ target_link_libraries(moonlet PRIVATE ${LUA_TARGET})
 set_target_properties(moonlet PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY "$<1:${CMAKE_BINARY_DIR}>")
 
-foreach(module greeter mathx)
+foreach(module greeter mathx find)
     add_library(${module} MODULE modules/${module}/${module}.c)
     target_link_libraries(${module} PRIVATE ${LUA_TARGET})
     set_target_properties(${module} PROPERTIES
@@ -152,6 +152,11 @@ add_test(NAME native_modules
     COMMAND $<TARGET_FILE:moonlet>
         --module-dir $<TARGET_FILE_DIR:greeter>
         ${CMAKE_CURRENT_SOURCE_DIR}/tests/integration.lua)
+add_test(NAME find_module
+    COMMAND $<TARGET_FILE:moonlet>
+        --module-dir $<TARGET_FILE_DIR:find>
+        ${CMAKE_CURRENT_SOURCE_DIR}/tests/find_test.lua
+        ${CMAKE_CURRENT_SOURCE_DIR})
 add_test(NAME folder_entrypoint
     COMMAND $<TARGET_FILE:moonlet>
         --module-dir $<TARGET_FILE_DIR:greeter>

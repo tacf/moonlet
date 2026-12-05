@@ -9,7 +9,7 @@ LUA_CFLAGS := $(shell $(PKG_CONFIG) --cflags $(LUA_PKG) 2>/dev/null)
 LUA_LIBS := $(shell $(PKG_CONFIG) --libs $(LUA_PKG) 2>/dev/null)
 LUA_SDK_STAMP := $(BUILD_FOLDER)/.lua-sdk-5.5.1
 
-MODULES := greeter mathx
+MODULES := greeter mathx find
 MODULE_OUTPUTS := $(addprefix $(BUILD_FOLDER)/modules/,$(addsuffix .so,$(MODULES)))
 
 ifeq ($(shell uname -s),Darwin)
@@ -62,6 +62,13 @@ test: all
 	else \
 		printf '%s\n' "$$output"; \
 		echo "  [FAIL] Native module loading"; exit 1; \
+	fi
+
+	@if output=$$(./$(BUILD_FOLDER)/$(BIN_NAME) --module-dir ./$(BUILD_FOLDER)/modules tests/find_test.lua . 2>&1); then \
+		echo "  [PASS] Find module"; \
+	else \
+		printf '%s\n' "$$output"; \
+		echo "  [FAIL] Find module"; exit 1; \
 	fi
 
 	@if ./$(BUILD_FOLDER)/$(BIN_NAME) examples/sample_app >/dev/null 2>&1; then \

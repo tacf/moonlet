@@ -17,10 +17,17 @@ modules and extensions).
 Modules are simply Lua C modules exposing `luaopen_<name>(lua_State *)` and
 returning a module table.
 
+Read about current implemented modules in [docs/modules.md](./docs/modules.md).
+
 ## Requirements
 
-- Windows, macOS, or Linux. 
+- Windows, macOS, or Linux.
 - A C11 compiler and CMake 3.18+
+
+## Templates
+
+Some basic templates (because i snippets are cool but depend on your editor)
+showcasing how to setup basic module stuff is available in `helper_templates/`
 
 ## Build and test
 
@@ -33,7 +40,7 @@ ctest --test-dir build -C Release --output-on-failure
 ./build/moonlet -e 'print(host.lua_release)'   # Lua 5.5.1 (Linux/macOS)
 ```
 
-This will pull Lua code and build from it. 
+This will pull Lua code and build from it.
 
 To build completely offline with an already unpacked official Lua archive:
 
@@ -166,4 +173,10 @@ local my = require("foo")  -- if plugin dir is registered
 print(my.twice(21))            -- 42
 ```
 
-For Windows... i haven't yet tested :D
+For now my recomendation, given the structure of this repo and the compilation
+process, modules should be comprised of a single `.c` file and at most include
+single header libs. Building differently is obviously possible but for now i
+can't be bothered with making a more complex setup.
+
+> [!Warning]
+> For Windows... i haven't yet tested :D
